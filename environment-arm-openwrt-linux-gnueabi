@@ -1,0 +1,15 @@
+# Set-up flags for cross-compiling to the Centauri Carbon armv7l processor statically
+export CROSS_PATH="$(readlink -f $(dirname $BASH_SOURCE))"
+export SYSROOT=$CROSS_PATH/arm-openwrt-linux-gnueabi
+export PATH="$PATH:$CROSS_PATH/bin"
+
+export ARCH=arm
+export CROSS_COMPILE=arm-openwrt-linux-gnueabi-
+export CC=${CROSS_COMPILE}gcc
+export AS=${CROSS_COMPILE}as
+export LD=${CROSS_COMPILE}gcc
+export AR=${CROSS_COMPILE}ar
+export SIZE=${CROSS_COMPILE}size
+export CFLAGS="-L${SYSROOT}/lib -I${SYSROOT}/include --sysroot=${SYSROOT}"
+export LFLAGS="--sysroot=${SYSROOT} -lm"
+#export CFLAGS="-mcpu=8548 -mabi=spe -mspe -mfloat-gprs=double -static --sysroot=${SYSROOT}"
