@@ -1,6 +1,7 @@
 # Set-up flags for cross-compiling to the Centauri Carbon armv7l processor statically
 export CROSS_PATH="$(readlink -f $(dirname $BASH_SOURCE))"
 export SYSROOT=$CROSS_PATH/arm-openwrt-linux-gnueabi
+export STAGING_DIR=$CROSS_PATH
 export PATH="$PATH:$CROSS_PATH/bin"
 
 export ARCH=arm
